@@ -1,7 +1,7 @@
 Welcome to the scdtype6generator wiki!
 
 # Broad sketch of intended usage
-(as of when I just closed issued 36 and created issues 39 and 40) (no, we are not there yet)# 
+(as of when I just closed issued 36 and created issues 39 and 40) (no, we are not there yet)
 
 Create a table (or view? Since right now we don't really care what data type you used? Side Note DACFx does not seem to handle View data types well... does it have column names? I don't remember.) in your SQL Project that is the source for your dimension (before each load, you will need to ensure that it has up-to-date data in it). That object must have natural keys tagged with NK_ as their first 3 characters of the column name, some dimensional attribute columns, and a column named Ctl_EffectiveDate. That should be whenever the data is AS-Of. The object name should be "yourDimensionName_dimSrc_stg"
 
@@ -26,6 +26,7 @@ As of closing issue 45, LineParser class is UGLY but getting to the point where 
 - Get a list of Dimension Attribute column names (for V1.0, we definitely do NOT care about their data types)
 - Get a schema name
 - Get a dimension core name (i.e. without prefix or suffix of "Dim_" or similar)
+
 And then use a StreamReader to read SQL files a line at a time, pass them to LineParser with the above lists and names, and have it return the line with simple replacements of schema and dimension core name and also find sql comments that identify lines as templates for substituting in either the NK list or the Dim attribute list, and then do that. Then write the output out with StreamWriter to a (renamed) copy of that SQL file, probably in a single folder for ease of selecting multiple items in one "Right Click > Add > Existing Items" operation.
 
 Oh, and then I have so much refactoring, testing, and cleanup of defunct code to do.  
